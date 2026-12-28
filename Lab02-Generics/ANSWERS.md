@@ -18,9 +18,10 @@ The compiler says "The method compareTo(T) is undefined for the type T". Without
 ## At home
 
 **Q1.** Compiler message for the wrongly ordered pipeline, and what it means:
+The compiler says "Cannot infer type argument(s) for <S> then(Transformer<? super R,? extends S>)". The first step, length, turns the String into an Integer, so R is now Integer. The next step calls trim, which Integer does not have, so the compiler cannot work out the output type S. The steps do not fit together, and Java reports it before the program runs.
 
 **Q2.** Why does `then` need its own type parameter `S`? Why is `R` not enough? then adds a step that takes R, the current output, and returns a new type S. The result is a pipeline from the original input to S. With only R, every new step would have to return the same type as the step before it.
 
-**Q3.** What would go wrong if `then` changed the current pipeline and returned `this`? Anyone still using the old pipeline would see it change, so it would not be safe to reuse. The types would also be wrong: the variable would still say the output is R, but the pipeline would now return S.
+**Q3.** What would go wrong if `then` changed the current pipeline and returned `this`? The old pipeline would change too. For example, if base trims a string and I call base.then(s -> s.length()), base would now return an Integer, although its type still says Pipeline<String, String>. Any other pipeline built from base would also get the extra step.
 
 **Q4.** The `List<Transformer<?, ?>>` design: where is a cast needed, and what is lost? A cast is needed when running the steps, because the compiler does not know that the output of one step matches the input of the next. We lose compile-time checking, so steps in the wrong order fail at run time with a ClassCastException.

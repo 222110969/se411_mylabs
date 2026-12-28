@@ -14,7 +14,6 @@ public class HomeCheck {
     }
 
     private static void stage1() {
-        /* Stage 1: remove this line and the matching end-of-comment line.
 
         Pipeline<String, String> empty = Pipeline.start();
         Check.that("an empty pipeline returns its input", empty.execute("hello").equals("hello"));
@@ -31,11 +30,9 @@ public class HomeCheck {
         Check.that("steps run in order (add, then double)",
                 numbers.then(n -> n + 1).then(n -> n * 2).execute(5) == 12);
 
-        */
     }
 
     private static void stage2() {
-        /* Stage 2: remove this line and the matching end-of-comment line.
 
         Pipeline<Integer, Integer> start = Pipeline.start();
         Pipeline<Integer, Integer> base = start.then(n -> n + 1);
@@ -62,28 +59,23 @@ public class HomeCheck {
         Check.that("executeAll accepts a List<Integer>", rounded.executeAll(integers).equals(List.of("1", "2")));
         Check.that("executeAll accepts a List<Double>", rounded.executeAll(doubles).equals(List.of("1", "3")));
 
-        */
     }
 
     private static void stage3() {
-        /* Stage 3: remove this line and the matching end-of-comment line.
 
         Pipeline<String, String> report = GradeReport.build();
         Check.that("one line", report.execute("  sara , 87 ").equals("SARA: B"));
         Check.that("several lines", report.executeAll(List.of("omar,90", " Lina,79", "ali , 60", "noor,59 "))
                 .equals(List.of("OMAR: A", "LINA: C", "ALI: D", "NOOR: F")));
 
-        */
     }
 
     private static void stretch() {
-        /* Stretch goal: remove this line and the matching end-of-comment line.
 
         Transformer<Object, String> describe = o -> "<" + o + ">";
         Pipeline<Integer, Integer> integers = Pipeline.start();
         Pipeline<Integer, String> described = integers.then(describe);
         Check.that("a Transformer<Object, String> works after an Integer step", described.execute(7).equals("<7>"));
 
-        */
     }
 }
